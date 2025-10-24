@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lenda Das Estrelas</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f0f0f0;
+            color: #808080 ;
+            margin: 20px;
+        }
+
+        h1 {
+            color: #0000FF;
+            text-align: center;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+
+        .StarWars-item {
+            width: 300px;
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #fff;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .StarWars-item:hover {
+            transform: scale(1.05);
+        }
+
+        .StarWars-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+
+        .StarWars-item p {
+            margin-top: 10px;
+        }
+
+        .purple-text {
+            color: #000000;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lenda das Estrelas</h1>
+
+    <div class="container">
+        <div class="StarWars-item">
+            <img src="StarKiller.JPG" alt="StarKiller">
+            <p><strong>StarKiller:</strong>Após a morte de Galen ao resgatar os fundadores da Aliança Rebelde, Vader percebeu que Palpatine queria substituí-lo por um aprendiz mais forte. Assim, ele se tornou ainda mais determinado a encontrar seu próprio aprendiz para ajudá-lo a derrubar o Imperador. Para tanto, Vader preservou o corpo de Galen e o levou para as instalações de clonagem em Kamino, a fim de produzir um clone mais poderoso e leal. No entanto, as dificuldades de clonar indivíduos sensíveis à Força resultaram em muitos clones bizarros e deformados. Mesmo após o processo ser refinado, seus estados mentais ainda precisavam de trabalho, com muitos enlouquecendo em poucos meses. Vader continuou mudando de cobaia para cobaia.</p>
+        </div>
+
+        <div class="StarWars-item">
+       <img src="Cal Kestis.JPG" alt="Cal Kestis">
+            <p><strong>Cal Kestis:</strong>Ele é um ex-Padawan Jedi que sobreviveu às Guerras Clônicas e à queda da Ordem Jedi. Ele e seu mestre, Jaro Tapal, estavam sobrevoando Bracca a bordo de um  Destróier Estelar classe Venator quando a Ordem 66 foi emitida. Enquanto Tapal foi morto por seus soldados clones, Kestis escapou para o planeta a bordo de sua cápsula de escape. Durante o reinado do Império Galáctico, Kestis tentou evitar o grande expurgo que matou a maioria de seus companheiros Jedi, criando uma nova vida para si em Bracca, trabalhando como montador na Guilda dos Sucateiros.</p>
+        </div>
+
+        <div class="StarWars-item">
+            <img src="Luke Skywalker.JPG" alt="Luke Skywalker">
+            <p><strong>Luke Skywalker:</strong> Assim como seu pai, Anakin , Luke é inteligente, sábio, altruísta, corajoso, orgulhoso, impulsivo e leal. Ele tem senso de justiça, honra e bons costumes; claro, como seu pai, ele às vezes é excessivamente confiante, temperamental, impulsivo, agressivo, imprevisível, impaciente, difícil e emocionalmente inseguro. Ele tem a capacidade de ver o lado bom dos outros e não é um bom mentiroso.</p>
+        </div>
+    </div>
+
+    <script>
+        let currentSize = 16; // Tamanho inicial da fonte
+        const increaseSize = () => {
+            currentSize += 2;
+            document.body.style.fontSize = `${currentSize}px`;
+        };
+
+        const decreaseSize = () => {
+            if (currentSize > 12) {
+                currentSize -= 2;
+                document.body.style.fontSize = `${currentSize}px`;
+            }
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Tab') {
+                event.preventDefault();
+                increaseSize();
+            } else if (event.key === 'Enter') {
+                event.preventDefault();
+                decreaseSize();
+            }
+        });
+
+        // Adiciona a classe roxa aos textos após o carregamento da página
+        document.addEventListener('DOMContentLoaded', () => {
+            const paragraphs = document.querySelectorAll('p');
+            paragraphs.forEach(p => p.classList.add('purple-text'));
+        });
+    </script>
+</body>
+</html>
